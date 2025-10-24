@@ -1,0 +1,714 @@
+
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>عالم الصوت - مفاهيم الصوت في نظم الوسائط المتعددة</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.rtl.min.css" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --primary: #1654b7;
+      --secondary: #2bb3f9;
+      --accent: #7241da;
+      --light: #78dbf9;
+    }
+    body {
+      font-family: 'Amiri', serif;
+      background-color: #f8f9fa;
+      color: #333;
+    }
+    .navbar {
+      background: linear-gradient(135deg, var(--primary), var(--secondary));
+    }
+    .hero-section {
+      background: linear-gradient(rgba(22, 84, 183, 0.8), rgba(43, 179, 249, 0.6)), url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="100" height="100" viewBox="0 0 100 100"><rect width="100" height="100" fill="%231654b7"/><path d="M0 50 Q25 30, 50 50 T100 50" stroke="%2378dbf9" stroke-width="2" fill="none"/></svg>');
+      background-size: cover;
+      color: white;
+      padding: 100px 0;
+    }
+    .section-title {
+      color: var(--primary);
+      border-bottom: 3px solid var(--accent);
+      padding-bottom: 10px;
+      margin-bottom: 30px;
+    }
+    .card {
+      transition: transform 0.3s, box-shadow 0.3s;
+      border-radius: 15px;
+      overflow: hidden;
+      border: none;
+      box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+    }
+    .card:hover {
+      transform: translateY(-10px);
+      box-shadow: 0 12px 20px rgba(0,0,0,0.15);
+    }
+    .feature-icon {
+      font-size: 3rem;
+      color: var(--accent);
+      margin-bottom: 15px;
+    }
+    .audio-visualizer {
+      background-color: #000;
+      height: 200px;
+      border-radius: 10px; 
+      overflow: hidden; 
+    }
+    #visualizerCanvas {
+        width: 100%;
+        height: 100%;
+    }
+    
+    .interactive-section {
+      background-color: white;
+      padding: 40px;
+      border-radius: 15px;
+      box-shadow: 0 8px 16px rgba(0,0,0,0.1);
+    }
+    .quiz-question {
+      background-color: #f8f9fa;
+      padding: 20px;
+      border-radius: 10px;
+      margin-bottom: 15px;
+    }
+    footer {
+      background: linear-gradient(135deg, var(--primary), var(--accent));
+      color: white;
+      padding: 40px 0;
+    }
+    .ai-badge {
+      background-color: var(--accent);
+      color: white;
+      border-radius: 20px;
+      padding: 2px 10px;
+      font-size: 0.8em;
+      margin-right: 10px;
+    }
+    .logo {
+      font-weight: bold;
+      font-size: 1.5rem;
+      color: white !important;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Navbar -->
+  <nav class="navbar navbar-expand-lg navbar-dark sticky-top">
+    <div class="container">
+      <a class="navbar-brand logo" href="assets/Logo.webp">عالم الصوت</a>
+      <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+      <div class="collapse navbar-collapse" id="navbarNav">
+        <ul class="navbar-nav mx-auto">
+          <li class="nav-item"><a class="nav-link" href="#home">الرئيسية</a></li>
+          <li class="nav-item"><a class="nav-link" href="#sound-basics">ما هو الصوت؟</a></li>  
+          <li class="nav-item"><a class="nav-link" href="#sampling">التقطيع</a></li>
+          <li class="nav-item"><a class="nav-link" href="#quantization">التكمية</a></li>
+          <li class="nav-item"><a class="nav-link" href="#nyquist">نظرية نيكويست</a></li>
+          <li class="nav-item"><a class="nav-link" href="#filtering">الترشيح</a></li>
+          <li class="nav-item"><a class="nav-link" href="#pcm">ترميز PCM</a></li>
+          <li class="nav-item"><a class="nav-link" href="#interactive">التجربة التفاعلية</a></li>
+          <li class="nav-item"><a class="nav-link" href="#quiz">الاختبار</a></li>
+        </ul>
+      </div>
+    </div>
+  </nav>
+
+  
+  <!-- Hero Section -->
+  <section id="home" class="hero-section text-center">
+    <div class="container">
+      <img src="assets/Logo.webp" alt="شعار عالم الصوت" class="img-fluid mb-4" style="max-width: 150px;">
+      <h1 class="display-4">مرحباً بكم في عالم الصوت</h1>
+      <p class="lead">استكشف مفاهيم الصوت وتقنيات الوسائط المتعددة بشكل تفاعلي ومبسط</p>
+      <a href="#sound-basics" class="btn btn-light btn-lg mt-3">ابدأ التعلم الآن</a>
+    </div>
+  </section>
+
+  <br></br>
+  <h2 class="section-title text-center">تبذة عن الموقع </h2>
+  
+  <div class="mt-4 text-center">
+    <video  controls width="100%" style="max-width: 600px;" poster="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSI2MDAiIGhlaWdodD0iMzQwIiB2aWV3Qm94PSIwIDAgNjAwIDM0MCI+PHJlY3Qgd2lkdGg9IjYwMCIgaGVpZ2h0PSIzNDAiIGZpbGw9IiM3MjQxZGEiLz48dGV4dCB4PSIzMCIgeT0iMTcwIiBmb250LWZhbWlseT0iQXJpYWwiIGZvbnQtc2l6ZT0iMTgiIGZpbGw9IndoaXRlIj5WaWRlbyB0aHVtYm5haWw8L3RleHQ+PC9zdmc+">
+      <source src="assets/نبذة عن الموقع.mp4" type="video/mp4" >
+      متصفحك لا يدعم عرض الفيديو.
+    </video>
+    <small class="text-muted d-block mt-1">فيديو تعليمي: كيف تعمل الأذن <span >
+  </div>
+
+</div>
+</section>
+  <!-- Sound Basics Section -->
+  <section id="sound-basics" class="py-5">
+    <div class="container">
+      <h2 class="section-title text-center">ما هو الصوت؟</h2>
+      <div class="row align-items-center">
+        <div class="col-md-6">
+          <p class="lead">الصوت هو اهتزازات ميكانيكية تنتقل عبر وسط مادي مثل الهواء أو الماء أو المواد الصلبة ،يتكون الصوت من موجات ضغط تُدركها آذاننا.</p>
+          <ul class="list-group list-group-flush">
+            <li class="list-group-item"><strong>التردد (Frequency):</strong> عدد الاهتزازات في الثانية، يحدد نبرة الصوت (الحافة).</li>
+            <li class="list-group-item"><strong>السعة (Amplitude):</strong> تحدد شدة الصوت أو حجمه (العلو).</li>
+            <li class="list-group-item"><strong>الطول الموجي (Wavelength):</strong> المسافة بين قمتين متتاليتين للموجة.</li>
+          </ul>
+        </div>
+        <div class="col-md-6 text-center">
+          <img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSI0MDAiIGhlaWdodD0iMjAwIiB2aWV3Qm94PSIwIDAgNDAwIDIwMCI+PHBhdGggZD0iTTAgMTAwIEw1MCA3MCBMMTAwIDEwMCBMMTUwIDgwIEwyMDAgMTAwIEwyNTAgNjAgTzMwMCAxMDAgTDM1MCA5MCBMMzkwIDEwMCIgc3Ryb2tlPSIjMmJiM2Y5IiBzdHJva2Utd2lkdGg9IjMiIGZpbGw9Im5vbmUiLz48dGV4dCB4PSIyMDAiIHk9IjMwIiBmb250LWZhbWlseT0iQXJpYWwiIGZvbnQtc2l6ZT0iMTQiIGZpbGw9IiMxNjU0YjciIHRleHQtYW5jaG9yPSJtaWRkbGUiPk1vdmUgU291bmQgV2F2ZTwvdGV4dD48L3N2Zz4=" alt="موجة صوتية" class="img-fluid rounded shadow">
+        </div>
+      </div>
+      <br></br>
+      <br></br>
+      <h2 class="section-title text-center">كيف تعمل الأذن؟</h2>
+      
+      <div class="mt-4 text-center">
+        <video  controls width="100%" style="max-width: 600px;" poster="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSI2MDAiIGhlaWdodD0iMzQwIiB2aWV3Qm94PSIwIDAgNjAwIDM0MCI+PHJlY3Qgd2lkdGg9IjYwMCIgaGVpZ2h0PSIzNDAiIGZpbGw9IiM3MjQxZGEiLz48dGV4dCB4PSIzMCIgeT0iMTcwIiBmb250LWZhbWlseT0iQXJpYWwiIGZvbnQtc2l6ZT0iMTgiIGZpbGw9IndoaXRlIj5WaWRlbyB0aHVtYm5haWw8L3RleHQ+PC9zdmc+">
+          <source src="assets/كيف تعمل الأذن.mp4" type="video/mp4" >
+          متصفحك لا يدعم عرض الفيديو.
+        </video>
+        <small class="text-muted d-block mt-1">فيديو تعليمي: كيف تعمل الأذن <span >
+      </div>
+
+    </div>
+  </section>
+
+  <!-- Sampling Section -->
+  <section id="sampling" class="py-5">
+    <div class="container">
+      <h2 class="section-title text-center">تقطيع الصوت ورقمنته (Sampling and Digitization)</h2>
+      <div class="row align-items-center">
+        <div class="col-md-6">
+          <h4>١. التقطيع (Sampling)</h4>
+          <p>تُستخدم عملية التقطيع لتحويل الإشارة الصوتية التناظرية إلى إشارة رقمية عن طريق قياس شدة الصوت عند لحظات معينة متباعدة بفترات متساوية تُعرف بـ "دور التقطيع".</p>
+          <div class="highlight-box">
+            <p><strong>معدل التقطيع (Sample Rate):</strong> يُقاس بعدد العينات المأخوذة في الثانية (هيرتز).</p>
+            <p>يتراوح معدل التقطيع لإشارات الصوت بين 8 كيلوهرتز إلى 48 كيلوهرتز.</p>
+          </div>
+          <ul class="list-group list-group-flush">
+            <li class="list-group-item">أعظم تردد تتحسس له الأذن البشرية = 20 كيلوهرتز</li>
+            <li class="list-group-item">أعلى تردد لصوت الإنسان = 4 كيلوهرتز</li>
+            <li class="list-group-item">معدل التقطيع = 8 كيلوهرتز إلى 40 كيلوهرتز</li>
+          </ul>
+        </div>
+        <div class="col-md-6 text-center">
+          <img src="assets/التقطيع.webp" alt="تقطيع الصوت" class="img-fluid rounded shadow">
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Quantization Section -->
+  <section id="quantization" class="py-5 bg-light">
+    <div class="container">
+      <h2 class="section-title text-center">٢. التكمية (Quantization)</h2>
+      <div class="row">
+        <div class="col-lg-6">
+          <p>رقمنة الصوت تعني تحويله إلى سلسلة من الأرقام الطبيعية، وهذا يتطلب إجراء عملية تقطيع المطال للإشارة، وتُعرف هذه العملية بـ "التكمية".</p>
+          <div class="concept-card">
+            <h5>أنواع التكمية:</h5>
+            <ul>
+              <li><strong>تكمية منتظمة:</strong> تُعرف خطوة التكمية بأنها ضعف المطال الأعظمي للإشارة مقسوم على عدد مستويات التكمية.</li>
+              <li><strong>تكمية غير منتظمة:</strong> مثل قواعد μ-law و A-law.</li>
+            </ul>
+          </div>
+          <div class="highlight-box">
+            <p><strong>عدد مستويات التكمية:</strong> يتحدد بعدد البتات المستخدمة.</p>
+            <p>مثلاً: 8 بت = 256 مستوى تكمية</p>
+          </div>
+        </div>
+        <div class="col-lg-6">
+          <img src="assets/التكمية.webp" alt="Levels of Quantization" class="img-fluid rounded shadow">
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Nyquist Section -->
+  <section id="nyquist" class="py-5">
+    <div class="container">
+      <h2 class="section-title text-center">بعض المفاهيم الأساسية في نظرية التقطيع</h2>
+      <div class="row">
+        <div class="col-md-6">
+          <h4>١. نظرية نيكويست (Nyquist Theorem)</h4>
+          <p>تنص النظرية على أنه لتحويل إشارة تماثلية إلى إشارة رقمية بشكل صحيح، يجب أن يكون معدل أخذ العينات على الأقل ضعف التردد الأعلى للإشارة.</p>
+          <div class="highlight-box">
+            <p><strong>معدل العينات ≥ 2 × التردد الأعلى للإشارة</strong></p>
+            <p>لتجنب ظاهرة "Aliasing" (تداخل العيني).</p>
+          </div>
+          <p>مثلاً: إذا كان التردد الأعلى للصوت البشري 4 كيلوهرتز، فيجب أن يكون معدل التقطيع على الأقل 8 كيلوهرتز.</p>
+        </div>
+        <div class="col-md-6">
+          <img src="assets/نيكوست.webp" alt="نظرية نيكويست" class="img-fluid rounded shadow">
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Filtering Section -->
+  <section id="filtering" class="py-5 bg-light">
+    <div class="container">
+      <h2 class="section-title text-center">٢. الترشيح (Filtering)</h2>
+      <div class="row">
+        <div class="col-md-6">
+          <h4>الترشيح قبل التقطيع</h4>
+          <p>يتم ترشيح إشارة الصوت قبل التقطيع لحذف الترددات غير المرغوبة.</p>
+          <ul>
+            <li>الصوت البشري: 50 هرتز - 10 كيلوهرتز (مرشح تمرير حزمة)</li>
+            <li>الموسيقى: 20 هرتز - 20 كيلوهرتز</li>
+          </ul>
+          <h4 class="mt-4">الترشيح بعد التحويل الرقمي</h4>
+          <p>يتم إزالة الترددات العالية الناتجة عن المبدل التماثلي الرقمي.</p>
+        </div>
+        <div class="col-md-6">
+          <h4>جودة الصوت مقارنة بالسرعة</h4>
+          <p>تزداد سرعة المعلومات مع زيادة عدد البتات المستخدمة في التكمية.</p>
+          <table class="table table-bordered">
+            <thead>
+              <tr>
+                <th>عدد البتات</th>
+                <th>عدد مستويات التكمية</th>
+                <th>معدل البيانات (bps)</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>8</td>
+                <td>256</td>
+                <td>64,000</td>
+              </tr>
+              <tr>
+                <td>16</td>
+                <td>65,536</td>
+                <td>128,000</td>
+              </tr>
+            </tbody>
+          </table>
+          <p class="mt-2">الوحدات: الهرتز (Hz) للتماثلية، البت في الثانية (bps) للرقمية.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- PCM Section -->
+  <section id="pcm" class="py-5">
+    <div class="container">
+      <h2 class="section-title text-center">ترميز الصوت - Pulse Code Modulation (PCM)</h2>
+      <div class="row">
+        <div class="col-lg-8">
+          <p>تعتمد تقنية Pulse Code Modulation (PCM) على أخذ نبضات ضيقة جداً من الإشارة.</p>
+          <div class="highlight-box">
+            <h5>مثلاً: الأقراص المدمجة (CD)</h5>
+            <ul>
+              <li>معدل التقطيع: 44.1 كيلوهرتز</li>
+              <li>عدد البتات لكل عينة: 16</li>
+              <li>القنوات: 2 (ستريو)</li>
+              <li>معدل البيانات: 1.4 ميغابت في الثانية</li>
+            </ul>
+          </div>
+          <p>تُستخدم هذه التقنية في العديد من تنسيقات الصوت غير المضغوطة مثل WAV.</p>
+        </div>
+        <div class="col-lg-4">
+          <img src="assets/pcm.webp" PCM class="img-fluid mb-3">
+        </div>
+      </div>
+    </div>
+  </section>
+  <!-- Interactive Section -->
+  <section id="interactive" class="py-5">
+    <div class="container">
+      <h2 class="section-title text-center">التجربة التفاعلية</h2>
+      <div class="interactive-section">
+        <h4>استمع لتأثير التردد على الموجة الصوتية</h4>
+        <p>استخدم المحدد لتغيير التردد (Frequency) ولاحظ التغير فيو صوتها.</p>
+        <div class="row align-items-center">
+          <div class="col-md-8">
+            <input type="range" class="form-range" min="50" max="1000" value="440" id="frequencySlider" step="1">
+            <div class="d-flex justify-content-between">
+              <small>50 Hz</small>
+              <small id="freq-display" class="fw-bold">440 Hz</small>
+              <small>1000 Hz</small>
+            </div>
+          </div>
+          <div class="col-md-4">
+            <button id="playToneBtn" class="btn btn-primary w-100 mt-2 mt-md-0">تشغيل النغمة</button>
+          </div>
+        </div>
+        
+        <div class="mt-4 audio-visualizer">
+          <canvas id="visualizerCanvas"></canvas>
+        </div>
+
+        <div class="mt-4">
+          <h5>مقارنة بين التكمية</h5>
+          <div class="row">
+            <div class="col-md-6">
+              <h6>8 بت (256 مستوى)</h6>
+              <div class="progress mt-2" style="height: 20px;">
+                <div class="progress-bar bg-success" role="progressbar" style="width: 30%"></div>
+              </div>
+              <p class="text-muted small mt-1">دقة منخفضة</p>
+            </div>
+            <div class="col-md-6">
+              <h6>16 بت (65536 مستوى)</h6>
+              <div class="progress mt-2" style="height: 20px;">
+                <div class="progress-bar bg-info" role="progressbar" style="width: 60%"></div>
+              </div>
+              <p class="text-muted small mt-1">دقة متوسطة</p>
+            </div>
+          </div>
+          <div class="row mt-2">
+            <div class="col-md-6">
+              <h6>24 بت (16777216 مستوى)</h6>
+              <div class="progress mt-2" style="height: 20px;">
+                <div class="progress-bar bg-primary" role="progressbar" style="width: 90%"></div>
+              </div>
+              <p class="text-muted small mt-1">دقة عالية</p>
+            </div>
+            <div class="col-md-6">
+              <h6>32 بت (4294967296 مستوى)</h6>
+              <div class="progress mt-2" style="height: 20px;">
+                <div class="progress-bar bg-warning" role="progressbar" style="width: 100%"></div>
+              </div>
+              <p class="text-muted small mt-1">دقة عالية جداً</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+   <!-- Quiz Section -->
+   <section id="quiz" class="py-5 bg-light">
+    <div class="container">
+      <h2 class="section-title text-center">الاختبار التفاعلي</h2>
+      <div class="interactive-section">
+        <div id="quiz-container">
+          <div class="quiz-question">
+            <p><strong>1. وفقاً لنظرية نيكويست، ما هو الحد الأدنى لمعدل التقطيع المطلوب لتحويل إشارة صوتية تصل إلى 4 كيلوهرتز؟</strong></p>
+            <div class="form-check">
+              <input class="form-check-input" type="radio" name="q1" id="q1a" value="a">
+              <label class="form-check-label" for="q1a">4 كيلوهرتز</label>
+            </div>
+            <div class="form-check">
+              <input class="form-check-input" type="radio" name="q1" id="q1b" value="b">
+              <label class="form-check-label" for="q1b">8 كيلوهرتز</label>
+            </div>
+            <div class="form-check">
+              <input class="form-check-input" type="radio" name="q1" id="q1c" value="c">
+              <label class="form-check-label" for="q1c">16 كيلوهرتز</label>
+            </div>
+          </div>
+
+          <div class="quiz-question">
+            <p><strong>2. ما هو عدد مستويات التكمية الممكنة باستخدام 8 بتات؟</strong></p>
+            <div class="form-check">
+              <input class="form-check-input" type="radio" name="q2" id="q2a" value="a">
+              <label class="form-check-label" for="q2a">64</label>
+            </div>
+            <div class="form-check">
+              <input class="form-check-input" type="radio" name="q2" id="q2b" value="b">
+              <label class="form-check-label" for="q2b">128</label>
+            </div>
+            <div class="form-check">
+              <input class="form-check-input" type="radio" name="q2" id="q2c" value="c">
+              <label class="form-check-label" for="q2c">256</label>
+            </div>
+          </div>
+
+          <div class="quiz-question">
+            <p><strong>3. ما الذي يحدد نبرة الصوت (الحافة)؟</strong></p>
+            <div class="form-check">
+              <input class="form-check-input" type="radio" name="q3" id="q3a" value="a">
+              <label class="form-check-label" for="q3a">السعة (Amplitude)</label>
+            </div>
+            <div class="form-check">
+              <input class="form-check-input" type="radio" name="q3" id="q3b" value="b">
+              <label class="form-check-label" for="q3b">التردد (Frequency)</label>
+            </div>
+            <div class="form-check">
+              <input class="form-check-input" type="radio" name="q3" id="q3c" value="c">
+              <label class="form-check-label" for="q3c">الطول الموجي (Wavelength)</label>
+            </div>
+          </div>
+
+          <div class="quiz-question">
+            <p><strong>4. في تطبيق PCM على الأقراص المدمجة (CD)، ما هو معدل التقطيع القياسي؟</strong></p>
+            <div class="form-check">
+              <input class="form-check-input" type="radio" name="q4" id="q4a" value="a">
+              <label class="form-check-label" for="q4a">32.0 كيلوهرتز</label>
+            </div>
+            <div class="form-check">
+              <input class="form-check-input" type="radio" name="q4" id="q4b" value="b">
+              <label class="form-check-label" for="q4b">44.1 كيلوهرتز</label>
+            </div>
+            <div class="form-check">
+              <input class="form-check-input" type="radio" name="q4" id="q4c" value="c">
+              <label class="form-check-label" for="q4c">48.0 كيلوهرتز</label>
+            </div>
+          </div>
+
+          <div class="quiz-question">
+            <p><strong>5. ما هو الحد الأقصى لتردد الصوت الذي تُدركه الأذن البشرية؟</strong></p>
+            <div class="form-check">
+              <input class="form-check-input" type="radio" name="q5" id="q5a" value="a">
+              <label class="form-check-label" for="q5a">10 كيلوهرتز</label>
+            </div>
+            <div class="form-check">
+              <input class="form-check-input" type="radio" name="q5" id="q5b" value="b">
+              <label class="form-check-label" for="q5b">20 كيلوهرتز</label>
+            </div>
+            <div class="form-check">
+              <input class="form-check-input" type="radio" name="q5" id="q5c" value="c">
+              <label class="form-check-label" for="q5c">40 كيلوهرتز</label>
+            </div>
+          </div>
+
+          <div class="quiz-question">
+            <p><strong>6. ما هو تعريف التقطيع (Sampling) في سياق رقمنة الصوت؟</strong></p>
+            <div class="form-check">
+              <input class="form-check-input" type="radio" name="q6" id="q6a" value="a">
+              <label class="form-check-label" for="q6a">تحويل القيم المستمرة إلى قيم منفصلة</label>
+            </div>
+            <div class="form-check">
+              <input class="form-check-input" type="radio" name="q6" id="q6b" value="b">
+              <label class="form-check-label" for="q6b">قياس شدة الصوت عند لحظات متباعدة بفترات متساوية</label>
+            </div>
+            <div class="form-check">
+              <input class="form-check-input" type="radio" name="q6" id="q6c" value="c">
+              <label class="form-check-label" for="q6c">ضغط ملف الصوت لتقليل الحجم</label>
+            </div>
+          </div>
+
+          <div class="quiz-question">
+            <p><strong>7. ما هو تأثير زيادة عدد البتات في التكمية على جودة الصوت؟</strong></p>
+            <div class="form-check">
+              <input class="form-check-input" type="radio" name="q7" id="q7a" value="a">
+              <label class="form-check-label" for="q7a">تقل جودة الصوت</label>
+            </div>
+            <div class="form-check">
+              <input class="form-check-input" type="radio" name="q7" id="q7b" value="b">
+              <label class="form-check-label" for="q7b">تزيد جودة الصوت</label>
+            </div>
+            <div class="form-check">
+              <input class="form-check-input" type="radio" name="q7" id="q7c" value="c">
+              <label class="form-check-label" for="q7c">لا يتأثر الصوت</label>
+            </div>
+          </div>
+
+          <div class="quiz-question">
+            <p><strong>8. أي من التنسيقات التالية يستخدم تقنية PCM؟</strong></p>
+            <div class="form-check">
+              <input class="form-check-input" type="radio" name="q8" id="q8a" value="a">
+              <label class="form-check-label" for="q8a">MP3</label>
+            </div>
+            <div class="form-check">
+              <input class="form-check-input" type="radio" name="q8" id="q8b" value="b">
+              <label class="form-check-label" for="q8b">WAV</label>
+            </div>
+            <div class="form-check">
+              <input class="form-check-input" type="radio" name="q8" id="q8c" value="c">
+              <label class="form-check-label" for="q8c">AAC</label>
+            </div>
+          </div>
+
+          <div class="quiz-question">
+            <p><strong>9. ما هو الهدف من الترشيح قبل عملية التقطيع؟</strong></p>
+            <div class="form-check">
+              <input class="form-check-input" type="radio" name="q9" id="q9a" value="a">
+              <label class="form-check-label" for="q9a">زيادة الترددات العالية</label>
+            </div>
+            <div class="form-check">
+              <input class="form-check-input" type="radio" name="q9" id="q9b" value="b">
+              <label class="form-check-label" for="q9b">حذف الترددات غير المرغوبة</label>
+            </div>
+            <div class="form-check">
+              <input class="form-check-input" type="radio" name="q9" id="q9c" value="c">
+              <label class="form-check-label" for="q9c">تحويل الصوت إلى نص</label>
+            </div>
+          </div>
+
+          <div class="quiz-question">
+            <p><strong>10. ما هو مفهوم "Aliasing" في سياق التقطيع؟</strong></p>
+            <div class="form-check">
+              <input class="form-check-input" type="radio" name="q10" id="q10a" value="a">
+              <label class="form-check-label" for="q10a">تداخل العيني، وهو تشويه يظهر عند عدم اتباع شرط نيكويست</label>
+            </div>
+            <div class="form-check">
+              <input class="form-check-input" type="radio" name="q10" id="q10b" value="b">
+              <label class="form-check-label" for="q10b">نوع من أنواع ضغط الصوت</label>
+            </div>
+            <div class="form-check">
+              <input class="form-check-input" type="radio" name="q10" id="q10c" value="c">
+              <label class="form-check-label" for="q10c">نوع من أنواع التكمية</label>
+            </div>
+          </div>
+
+          <button id="submitQuiz" class="btn btn-success btn-lg">تقديم الإجابات</button>
+          <div id="quiz-result" class="mt-3"></div>
+        </div>
+      </div>
+    </div>
+  </section>
+  <!-- Footer -->
+  <footer>
+    <div class="container text-center">
+      <h3>عالم الصوت</h3>
+      <p>مقرر نظم الوسائط المتعددة - الجامعة الافتراضية السورية (SVU) </p>
+      <p>&copy; 2025 جميع الحقوق محفوظة.</p>
+    </div>
+  </footer>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+  <script>
+    //Web Audio API ---
+    const audioContext = new (window.AudioContext || window.webkitAudioContext)();
+    const playBtn = document.getElementById('playToneBtn');
+    const frequencySlider = document.getElementById('frequencySlider');
+    const freqDisplay = document.getElementById('freq-display');
+
+    let currentOscillator = null;
+    let isPlaying = false;
+    let gainNode = null;
+
+    const canvas = document.getElementById('visualizerCanvas');
+    const canvasCtx = canvas.getContext('2d');
+    const analyser = audioContext.createAnalyser();
+
+    function resizeCanvas() {
+        if (canvas) {
+            canvas.width = canvas.clientWidth;
+            canvas.height = canvas.clientHeight;
+        }
+    }
+    window.addEventListener('resize', resizeCanvas);
+    resizeCanvas();
+
+    analyser.fftSize = 2048;
+    const bufferLength = analyser.frequencyBinCount;
+    const dataArray = new Uint8Array(bufferLength);
+    canvasCtx.clearRect(0, 0, canvas.width, canvas.height);
+
+    function drawVisualizer() {
+      requestAnimationFrame(drawVisualizer);
+
+      analyser.getByteTimeDomainData(dataArray);
+
+      canvasCtx.fillStyle = '#000';
+      canvasCtx.fillRect(0, 0, canvas.width, canvas.height);
+
+      canvasCtx.lineWidth = 2;
+      canvasCtx.strokeStyle = 'var(--secondary)';
+      canvasCtx.beginPath();
+
+      const sliceWidth = canvas.width * 1.0 / bufferLength;
+      let x = 0;
+
+      for (let i = 0; i < bufferLength; i++) {
+        const v = dataArray[i] / 128.0;
+        const y = v * canvas.height / 2;
+
+        if (i === 0) {
+          canvasCtx.moveTo(x, y);
+        } else {
+          canvasCtx.lineTo(x, y);
+        }
+        x += sliceWidth;
+      }
+
+      canvasCtx.lineTo(canvas.width, canvas.height / 2);
+      canvasCtx.stroke();
+    }
+
+    drawVisualizer();
+
+    playBtn.addEventListener('click', function() {
+      if (audioContext.state === 'suspended') {
+        audioContext.resume();
+      }
+
+      if (isPlaying) {
+        if(currentOscillator) {
+            currentOscillator.stop();
+            currentOscillator.disconnect();
+            currentOscillator = null;
+        }
+        isPlaying = false;
+        this.textContent = 'تشغيل النغمة';
+        this.classList.remove('btn-danger');
+        this.classList.add('btn-primary');
+      } else {
+        const frequency = parseFloat(frequencySlider.value);
+
+        currentOscillator = audioContext.createOscillator();
+        gainNode = audioContext.createGain();
+
+        currentOscillator.type = 'sine';
+        currentOscillator.frequency.setValueAtTime(frequency, audioContext.currentTime);
+
+        gainNode.gain.setValueAtTime(0.3, audioContext.currentTime);
+
+        currentOscillator.connect(gainNode);
+        gainNode.connect(analyser);
+        analyser.connect(audioContext.destination);
+
+        currentOscillator.start();
+        isPlaying = true;
+        this.textContent = 'إيقاف النغمة';
+        this.classList.add('btn-danger');
+        this.classList.remove('btn-primary');
+      }
+    });
+
+    frequencySlider.addEventListener('input', function() {
+      const newFreq = this.value;
+      freqDisplay.textContent = `${newFreq} Hz`;
+      if (isPlaying && currentOscillator) {
+        currentOscillator.frequency.setValueAtTime(parseFloat(newFreq), audioContext.currentTime);
+      }
+    });
+    // the end of interactive section ---
+
+    // Quiz Functionality
+    document.getElementById('submitQuiz').addEventListener('click', function() {
+      const q1 = document.querySelector('input[name="q1"]:checked');
+      const q2 = document.querySelector('input[name="q2"]:checked');
+      const q3 = document.querySelector('input[name="q3"]:checked');
+      const q4 = document.querySelector('input[name="q4"]:checked');
+      const q5 = document.querySelector('input[name="q5"]:checked');
+      let score = 0;
+      let feedback = '';
+
+      if (q1 && q1.value === 'b') score++;
+      if (q2 && q2.value === 'c') score++;
+      if (q3 && q3.value === 'b') score++;
+      if (q4 && q4.value === 'b') score++;
+      if (q5 && q5.value === 'b') score++;
+
+      if (score === 5) {
+        feedback = '<div class="alert alert-success mt-3">ممتاز! لقد أجبت على جميع الأسئلة بشكل صحيح.</div>';
+      } else if (score >= 3) {
+        feedback = '<div class="alert alert-warning mt-3">أحسنت! أجبت على ' + score + ' من 5 أسئلة بشكل صحيح. راجع المحتوى وحاول مرة أخرى.</div>';
+      } else {
+        feedback = '<div class="alert alert-danger mt-3">تحتاج إلى مراجعة المحتوى. حاول مرة أخرى. عدد الإجابات الصحيحة: ' + score + '/5.</div>';
+      }
+
+      document.getElementById('quiz-result').innerHTML = feedback;
+    });
+
+    // Smooth scrolling for nav links
+    document.querySelectorAll('a.nav-link[href^="#"]').forEach(anchor => {
+      anchor.addEventListener('click', function(e) {
+        e.preventDefault();
+        const targetId = this.getAttribute('href');
+        const targetElement = document.querySelector(targetId);
+        if(targetElement) {
+            targetElement.scrollIntoView({
+              behavior: 'smooth'
+            });
+        }
+      });
+    });
+  </script>
+</body>
+</html>
